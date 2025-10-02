@@ -1,0 +1,26 @@
+{
+  "base_url": "http://localhost:8080",
+  "login": {
+    "path": "/login.php",
+    "method": "post",
+    "username_field": "username",
+    "password_field": "password",
+    "csrf_field": "user_token"
+  },
+  "roles": [
+    {
+      "name": "admin",
+      "username": "admin",
+      "password": "password"
+    }
+  ],
+  "endpoints": [
+    {
+      "path": "/vulnerabilities/sqli/",
+      "id_type": "numeric",
+      "start": 1,
+      "end": 5
+    }
+  ],
+  "rate_limit_secs": 0.5
+}

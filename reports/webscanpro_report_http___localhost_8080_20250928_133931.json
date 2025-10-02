@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "tool": "WebScanPro",
+    "version": "1.0",
+    "target": "http://localhost:8080",
+    "scan_date": "2025-09-28T13:39:31.634880",
+    "report_date": "2025-09-28T08:09:31.634901"
+  },
+  "summary": {
+    "total_findings": 5,
+    "by_severity": {
+      "Critical": 1,
+      "High": 1,
+      "Medium": 1,
+      "Low": 2
+    },
+    "by_type": {
+      "SQL Injection": 1,
+      "Cross-Site Scripting (XSS)": 1,
+      "IDOR Vulnerability": 1,
+      "Weak Credentials": 1,
+      "Insecure Cookie": 1
+    },
+    "scan_duration": null,
+    "pages_tested": 5
+  },
+  "findings": [
+    {
+      "type": "SQL Injection",
+      "endpoint": "/vulnerabilities/sqli/",
+      "parameter": "id",
+      "payload": "' OR 1=1",
+      "evidence": "MySQL error: You have an error in your SQL syntax",
+      "confidence": "High",
+      "payload_display": "&#x27; OR 1=1",
+      "severity": "Critical",
+      "timestamp": "2025-09-28T13:39:31.634753"
+    },
+    {
+      "type": "Cross-Site Scripting (XSS)",
+      "endpoint": "/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "payload": "<script>alert(1)</script>",
+      "evidence": "Script payload reflected in response body",
+      "confidence": "High",
+      "payload_display": "&lt;script&gt;alert(1)&lt;/script&gt;",
+      "severity": "High",
+      "timestamp": "2025-09-28T13:39:31.634782"
+    },
+    {
+      "type": "IDOR Vulnerability",
+      "endpoint": "/user/profile/123",
+      "parameter": "user_id",
+      "tested_value": "456",
+      "evidence": "Unauthorized access to user data",
+      "confidence": "Medium",
+      "payload_display": "456",
+      "severity": "Medium",
+      "timestamp": "2025-09-28T13:39:31.634829"
+    },
+    {
+      "type": "Weak Credentials",
+      "endpoint": "/login.php",
+      "username": "admin",
+      "password": "admin",
+      "evidence": "Default credentials accepted",
+      "confidence": "Medium",
+      "parameter": "-",
+      "payload_display": "admin",
+      "severity": "Low",
+      "timestamp": "2025-09-28T13:39:31.634808"
+    },
+    {
+      "type": "Insecure Cookie",
+      "endpoint": "/",
+      "cookie": "session_id",
+      "issue": "Missing Secure and HttpOnly flags",
+      "evidence": "Cookie transmitted over HTTP without security flags",
+      "confidence": "Low",
+      "parameter": "-",
+      "payload_display": "-",
+      "severity": "Low",
+      "timestamp": "2025-09-28T13:39:31.634848"
+    }
+  ]
+}

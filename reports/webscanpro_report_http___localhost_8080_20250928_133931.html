@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebScanPro Security Report - http://localhost:8080</title>
+    <style>
+        :root {
+            --critical: #dc3545;
+            --high: #fd7e14;
+            --medium: #ffc107;
+            --low: #28a745;
+            --info: #17a2b8;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .severity-critical { color: var(--critical); font-weight: bold; }
+        .severity-high { color: var(--high); font-weight: bold; }
+        .severity-medium { color: var(--medium); font-weight: bold; }
+        .severity-low { color: var(--low); font-weight: bold; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid #007bff;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .findings-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .findings-table th, .findings-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .findings-table th {
+            background-color: #007bff;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        
+        .findings-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .evidence {
+            max-width: 300px;
+            word-wrap: break-word;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+        
+        .summary {
+            background: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .recommendations {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>WebScanPro Security Assessment Report</h1>
+            <p><strong>Target:</strong> http://localhost:8080</p>
+            <p><strong>Scan Date:</strong> 2025-09-28 13:39:31</p>
+            <p><strong>Report Generated:</strong> 2025-09-28 08:09:31 UTC</p>
+        </div>
+        
+        <div class="summary">
+            <h2>Executive Summary</h2>
+            <p>This report summarizes the security assessment conducted on <strong>http://localhost:8080</strong>. 
+               The scan discovered <strong>5</strong> security findings.</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number severity-critical">1</div>
+                    <div>Critical Findings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number severity-high">1</div>
+                    <div>High Severity Findings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number severity-medium">1</div>
+                    <div>Medium Severity Findings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number severity-low">2</div>
+                    <div>Low Severity Findings</div>
+                </div>
+            </div>
+        </div>
+        
+        <h2>Detailed Findings</h2>
+        
+        <table class="findings-table">
+            <thead>
+                <tr>
+                    <th>Severity</th>
+                    <th>Vulnerability Type</th>
+                    <th>Endpoint</th>
+                    <th>Parameter</th>
+                    <th>Payload</th>
+                    <th>Evidence</th>
+                    <th>Confidence</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td><span class="severity-critical">Critical</span></td>
+                    <td>SQL Injection</td>
+                    <td><code>/vulnerabilities/sqli/</code></td>
+                    <td><code>id</code></td>
+                    <td><code>&amp;#x27; OR 1=1</code></td>
+                    <td class="evidence">MySQL error: You have an error in your SQL syntax</td>
+                    <td>High</td>
+                </tr>
+                
+                <tr>
+                    <td><span class="severity-high">High</span></td>
+                    <td>Cross-Site Scripting (XSS)</td>
+                    <td><code>/vulnerabilities/xss_r/</code></td>
+                    <td><code>name</code></td>
+                    <td><code>&amp;lt;script&amp;gt;alert(1)&amp;lt;/script&amp;gt;</code></td>
+                    <td class="evidence">Script payload reflected in response body</td>
+                    <td>High</td>
+                </tr>
+                
+                <tr>
+                    <td><span class="severity-medium">Medium</span></td>
+                    <td>IDOR Vulnerability</td>
+                    <td><code>/user/profile/123</code></td>
+                    <td><code>user_id</code></td>
+                    <td><code>456</code></td>
+                    <td class="evidence">Unauthorized access to user data</td>
+                    <td>Medium</td>
+                </tr>
+                
+                <tr>
+                    <td><span class="severity-low">Low</span></td>
+                    <td>Weak Credentials</td>
+                    <td><code>/login.php</code></td>
+                    <td><code>-</code></td>
+                    <td><code>admin</code></td>
+                    <td class="evidence">Default credentials accepted</td>
+                    <td>Medium</td>
+                </tr>
+                
+                <tr>
+                    <td><span class="severity-low">Low</span></td>
+                    <td>Insecure Cookie</td>
+                    <td><code>/</code></td>
+                    <td><code>-</code></td>
+                    <td><code>-</code></td>
+                    <td class="evidence">Cookie transmitted over HTTP without security flags</td>
+                    <td>Low</td>
+                </tr>
+                
+            </tbody>
+        </table>
+        
+        
+        <div class="recommendations">
+            <h2>Recommendations</h2>
+            <ul>
+                <li>Address Critical and High severity findings immediately</li>
+                <li>Implement proper input validation and output encoding</li>
+                <li>Use parameterized queries to prevent SQL injection</li>
+                <li>Implement proper authentication and session management</li>
+                <li>Regularly update and patch all components</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>Generated by WebScanPro Security Testing Tool</p>
+            <p>This report is confidential and intended for authorized personnel only.</p>
+        </div>
+    </div>
+</body>
+</html>
+        

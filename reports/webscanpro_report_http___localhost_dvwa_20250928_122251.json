@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "tool": "WebScanPro",
+    "version": "1.0",
+    "target": "http://localhost/dvwa",
+    "scan_date": "2025-09-28T12:22:51.595341",
+    "report_date": "2025-09-28T06:52:51.603278"
+  },
+  "summary": {
+    "total_findings": 3,
+    "by_severity": {
+      "Critical": 1,
+      "High": 1,
+      "Medium": 1
+    },
+    "by_type": {
+      "SQL Injection": 1,
+      "Cross-Site Scripting (XSS)": 1,
+      "IDOR Vulnerability": 1
+    },
+    "scan_duration": null,
+    "pages_tested": 3
+  },
+  "findings": [
+    {
+      "type": "SQL Injection",
+      "endpoint": "/login.php",
+      "parameter": "username",
+      "payload": "' OR '1'='1' --",
+      "evidence": "Database error message revealed",
+      "confidence": "High",
+      "payload_display": "&#x27; OR &#x27;1&#x27;=&#x27;1&#x27; --",
+      "severity": "Critical",
+      "timestamp": "2025-09-28T12:22:51.595275"
+    },
+    {
+      "type": "Cross-Site Scripting (XSS)",
+      "endpoint": "/search.php",
+      "parameter": "query",
+      "tested_value": "<script>alert(1)</script>",
+      "evidence": "Script executed in response",
+      "confidence": "Medium",
+      "payload_display": "&lt;script&gt;alert(1)&lt;/script&gt;",
+      "severity": "High",
+      "timestamp": "2025-09-28T12:22:51.595301"
+    },
+    {
+      "type": "IDOR Vulnerability",
+      "endpoint": "/user/profile/123",
+      "parameter": "user_id",
+      "tested_value": "456",
+      "evidence": "Unauthorized access to user data",
+      "confidence": "High",
+      "payload_display": "456",
+      "severity": "Medium",
+      "timestamp": "2025-09-28T12:22:51.595317"
+    }
+  ]
+}
