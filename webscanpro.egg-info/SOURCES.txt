@@ -1,0 +1,14 @@
+setup.py
+webscanpro/__init__.py
+webscanpro/access_control_idor.py
+webscanpro/authentication.py
+webscanpro/crawler.py
+webscanpro/main.py
+webscanpro/report_generator.py
+webscanpro/sqli_scanner.py
+webscanpro/xss_scanner.py
+webscanpro.egg-info/PKG-INFO
+webscanpro.egg-info/SOURCES.txt
+webscanpro.egg-info/dependency_links.txt
+webscanpro.egg-info/requires.txt
+webscanpro.egg-info/top_level.txt

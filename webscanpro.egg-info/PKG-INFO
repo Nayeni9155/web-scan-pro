@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: webscanpro
+Version: 1.0.0
+Requires-Dist: requests>=2.25.0
+Requires-Dist: beautifulsoup4>=4.9.0
+Requires-Dist: tqdm>=4.60.0
+Requires-Dist: jinja2>=3.0.0
+Dynamic: requires-dist

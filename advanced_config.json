@@ -1,0 +1,41 @@
+{
+  "base_url": "http://localhost:8080",
+  "login": {
+    "path": "/login.php",
+    "method": "post",
+    "username_field": "username",
+    "password_field": "password"
+  },
+  "roles": [
+    {
+      "name": "user1",
+      "username": "alice",
+      "password": "password123"
+    },
+    {
+      "name": "user2",
+      "username": "bob",
+      "password": "password123"
+    },
+    {
+      "name": "admin",
+      "username": "admin",
+      "password": "admin123"
+    }
+  ],
+  "endpoints": [
+    {
+      "path": "/profile.php?id={id}",
+      "id_type": "numeric",
+      "start": 1,
+      "end": 5
+    },
+    {
+      "path": "/api/user/{id}",
+      "id_type": "numeric",
+      "start": 1,
+      "end": 3
+    }
+  ],
+  "rate_limit_secs": 0.3
+}

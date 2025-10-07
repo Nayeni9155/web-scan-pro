@@ -1,0 +1,27 @@
+{
+  "crawler": {
+    "max_pages": 100,
+    "delay": 0.3,
+    "timeout": 15,
+    "user_agent": "WebScanPro-Custom/1.0"
+  },
+  "scanner": {
+    "timeout": 15,
+    "rate_limit": 0.3,
+    "acknowledge_required": true
+  },
+  "sql_injection": {
+    "payloads": [
+      "' OR '1'='1",
+      "' UNION SELECT NULL--",
+      "' OR SLEEP(5)--",
+      "'; DROP TABLE users--"
+    ],
+    "time_delay_threshold": 5.0
+  },
+  "reporting": {
+    "output_dir": "security_reports",
+    "formats": ["html", "json"],
+    "enhanced_reporting": true
+  }
+}
